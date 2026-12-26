@@ -22,7 +22,7 @@ use crate::{Error, Result};
 type Lookup =
     dyn Fn(StringArray) -> BoxFuture<'static, Result<HashMap<String, String>>> + Send + Sync;
 
-pub(crate) struct FtsSource {
+pub(super) struct FtsSource {
     snapshot: SnapshotIdentity,
     lookup: Box<Lookup>,
 }

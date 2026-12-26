@@ -296,7 +296,7 @@ pub struct Dataset {
     pub(crate) session: Arc<Session>,
     pub(crate) index_cache: Arc<DSIndexCache>,
     pub(crate) opened_vector_indices: crate::index::loading::OpenedVectorIndexCache,
-    pub(crate) fts_sources: HashMap<i32, Arc<fts_source::FtsSource>>,
+    fts_sources: HashMap<i32, Arc<fts_source::FtsSource>>,
     /// Pin successful FTS coverage verification across planning and execution.
     /// A build's historical transaction may disappear while a query is running.
     pub(crate) fts_coverage_withdrawals: Arc<crate::index::provenance::FtsCoverageCache>,

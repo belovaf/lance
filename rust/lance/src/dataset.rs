@@ -77,6 +77,7 @@ pub mod files;
 pub mod fragment;
 mod fragment_pruning;
 pub(crate) mod fragment_slice;
+mod fts_source;
 mod hash_joiner;
 pub mod index;
 pub mod mem_wal;
@@ -295,6 +296,7 @@ pub struct Dataset {
     pub(crate) session: Arc<Session>,
     pub(crate) index_cache: Arc<DSIndexCache>,
     pub(crate) opened_vector_indices: crate::index::loading::OpenedVectorIndexCache,
+    pub(crate) fts_sources: HashMap<i32, Arc<fts_source::FtsSource>>,
     /// Pin successful FTS coverage verification across planning and execution.
     /// A build's historical transaction may disappear while a query is running.
     pub(crate) fts_coverage_withdrawals: Arc<crate::index::provenance::FtsCoverageCache>,
@@ -605,6 +607,7 @@ impl Dataset {
             session,
             index_cache,
             opened_vector_indices: Arc::default(),
+            fts_sources: HashMap::new(),
             fts_coverage_withdrawals: Arc::default(),
             filter_schema: Default::default(),
             staged_indices: None,
@@ -677,6 +680,7 @@ impl Dataset {
     /// Drop cached live index references, full-text coverage proofs and the
     /// filter schema, which all describe a single snapshot.
     fn reset_snapshot_caches(&mut self) {
+        self.fts_sources.clear();
         self.opened_vector_indices = Arc::default();
         self.fts_coverage_withdrawals = Arc::default();
         self.filter_schema = Default::default();
